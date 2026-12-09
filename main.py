@@ -3,7 +3,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 
-TOKEN = "9093553196:AAEaXWX-cRJYdtc2ces3GAzZQGpVHttiuDo"
+TOKEN = "8946012436:AAE6GqM9M3oQLNHWGl1Cawc2cSEkL_Nw_QE"
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
