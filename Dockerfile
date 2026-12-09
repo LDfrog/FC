@@ -1,23 +1,11 @@
-import asyncio
-from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
-from aiogram.types import Message
+FROM python:3.11-slim
 
-TOKEN = "9093553196:AAEaXWX-cRJYdtc2ces3GAzZQGpVHttiuDo "
+WORKDIR /app
 
-bot = Bot(token=TOKEN)
-dp = Dispatcher()
+COPY requirements.txt .
 
-@dp.message(CommandStart())
-async def start(message: Message):
-    await message.answer(
-        "🔧 Техническое обслуживание\n\n"
-        "В данный момент проводятся технические работы.\n"
-        "Пожалуйста, попробуйте зайти позже."
-    )
+RUN pip install --no-cache-dir -r requirements.txt
 
-async def main():
-    await dp.start_polling(bot)
+COPY main.py .
 
-if __name__ == "__main__":
-    asyncio.run(main())
+CMD ["python", "main.py"]
