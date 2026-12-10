@@ -11,7 +11,7 @@ dp = Dispatcher()
 @dp.message(CommandStart())
 async def start(message: Message):
     await message.answer(
-        "🔧 Техническое обслуживание\n\n"
+        "🔧 Техническое обслуживание! \n\n"
         "В данный момент проводятся технические работы.\n"
         "Пожалуйста, попробуйте зайти позже."
     )
